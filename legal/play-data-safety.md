@@ -1,6 +1,6 @@
 # Google Play — Segurança dos dados (Data Safety) do Domo
 
-**Rascunho de respostas, atualizado em 13 de novembro de 2026.** Baseado no código do app. Preencher na Play Console em **Conteúdo do app → Segurança dos
+**Respostas fechadas em 30 de novembro de 2026.** Baseado no código do app. Preencher na Play Console em **Conteúdo do app → Segurança dos
 dados**. Se o app mudar o que coleta (ou se as correções abaixo não forem
 feitas), as respostas mudam.
 
@@ -12,8 +12,7 @@ feitas), as respostas mudam.
    diferente (Android 13+) vinda do SDK de medição; conferir o que a Play
    Console diz sobre ela na declaração de ID de publicidade.
 2. **Exclusão de conta** dentro do app: **feito** (Perfil → Excluir conta).
-   **Falta** a página web pública `/excluir-conta` (item 5 da publicação), que a
-   Play exige.
+   A página web pública `/excluir-conta`, que a Play exige, **já está no ar**.
 3. **Opção de desligar a medição de uso** no app: **feita** (Perfil →
    Privacidade → Medição de uso). Por isso os dados de Analytics são
    "opcionais".
@@ -25,7 +24,7 @@ feitas), as respostas mudam.
 | O app coleta ou compartilha algum dos tipos de dados do usuário exigidos? | **Sim** |
 | Todos os dados coletados são criptografados em trânsito? | **Sim** (Firebase usa HTTPS/TLS) |
 | Você oferece uma forma de os usuários pedirem a exclusão dos dados? | **Sim** (no app + URL web + e-mail) |
-| URL de exclusão de conta | `TODO: confirmar` (sugestão: `https://domo.cafelabs.net/excluir-conta`) |
+| URL de exclusão de conta | `https://domo.cafelabs.net/excluir-conta` (página no ar) |
 | O app permite criar conta? | **Sim** (e-mail/senha e Google) |
 | Login com conta de terceiro? | **Sim** (Google) |
 
@@ -34,7 +33,7 @@ feitas), as respostas mudam.
 "Compartilhado" = **Não** em todos: o Google atua como prestador de serviço
 (Firebase), o que a Play não conta como compartilhamento. Isso depende de
 **sinais do Google** e **compartilhamento de dados** desligados no Google
-Analytics (`TODO: confirmar` no console). "Processado de forma efêmera" =
+Analytics (confirmado no console em 2026-11-16: sinais e compartilhamento desligados, retenção de 2 meses). "Processado de forma efêmera" =
 **Não** em todos.
 
 | Categoria → tipo | Coletado | Obrigatório ou opcional | Finalidades | Origem no código |
@@ -58,15 +57,14 @@ precisa, registros de falhas e diagnósticos (o app não usa Crashlytics).
 Observação: o Firebase Auth registra IP e user agent no cadastro e no login para
 segurança. A Play não tem tipo específico para IP; o uso de segurança está
 coberto pela coleta de e-mail/ID para "Gerenciamento da conta" e pela
-localização aproximada. `TODO: confirmar` se o Felipe prefere marcar também
-"Prevenção de fraudes, segurança e conformidade" como finalidade de e-mail e IDs
-do usuário (recomendado, e não custa nada).
+localização aproximada. Decidido: marcar também "Prevenção de fraudes,
+segurança e conformidade" como finalidade de e-mail e IDs do usuário.
 
 ## Outras declarações em "Conteúdo do app"
 
 | Seção | Resposta |
 |---|---|
-| Política de privacidade | URL pública da política (`TODO: confirmar`, sugestão `https://domo.cafelabs.net/privacidade`). Não pode ser PDF, precisa abrir sem login |
+| Política de privacidade | URL pública da política: `https://domo.cafelabs.net/privacidade`. Não pode ser PDF, precisa abrir sem login |
 | Anúncios | **Não**, o app não contém anúncios |
 | Acesso ao app | **Todas ou algumas funcionalidades são restritas**: criar uma conta de teste com e-mail e senha **já dentro de uma casa com alguns itens**, e informar as credenciais e o passo a passo (login → despensa). Sem isso, a revisão para na tela de login |
 | ID de publicidade | **Não** (se o pré-requisito 1 for feito); senão **Sim**, finalidade "Análise" |
