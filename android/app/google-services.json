@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "798134865286-6pdk3mrt3he16mqa5vf7nfbh41hvg6dv.apps.googleusercontent.com",
+          "client_id": "798134865286-6t9r7sbppla4n3d4f4r0smplj4vre22g.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.cafelabs.domo",
-            "certificate_hash": "719d9e45946735166605e4d3e0544771b21c8fb0"
+            "certificate_hash": "c6beec61b5fb8e8f2d0de9400965dcc8baf54f3e"
           }
         },
         {
